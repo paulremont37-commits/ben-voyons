@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><style>@font-face{font-family:BG;font-weight:800;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2)}</style></defs>
+<rect width="1024" height="1024" fill="#D8432C"/>
+<ellipse cx="400" cy="900" rx="82" ry="46" fill="#2A2831"/><ellipse cx="640" cy="900" rx="82" ry="46" fill="#2A2831"/>
+<circle cx="520" cy="600" r="300" fill="#fff" stroke="#2A2831" stroke-width="36"/>
+<ellipse cx="440" cy="590" rx="30" ry="46" fill="#2A2831"/><ellipse cx="600" cy="582" rx="30" ry="46" fill="#2A2831"/>
+<circle cx="430" cy="570" r="10" fill="#fff"/><circle cx="590" cy="562" r="10" fill="#fff"/>
+<path d="M360 505 L470 530 M560 525 L680 482" stroke="#2A2831" stroke-width="30" stroke-linecap="round"/>
+<ellipse cx="330" cy="690" rx="44" ry="26" fill="#D8432C"/><ellipse cx="712" cy="680" rx="44" ry="26" fill="#D8432C"/>
+<path d="M455 740 L585 724" stroke="#2A2831" stroke-width="30" stroke-linecap="round"/>
+<g transform="rotate(14 800 270)"><text x="800" y="400" text-anchor="middle" font-family="BG" font-weight="800" font-size="400" fill="#FFD400" stroke="#2A2831" stroke-width="26" paint-order="stroke" stroke-linejoin="round">?</text></g>
+</svg>

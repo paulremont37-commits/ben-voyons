@@ -1,4 +1,4 @@
-const V='bv-v2';
+const V='bv-v3';
 const FILES=['./','index.html','css/app.css','js/app.js','js/data.js','manifest.json','assets/icons/icon-192.png','assets/icons/icon-512.png','assets/icons/apple-touch-icon.png',
 'assets/fonts/bricolage-grotesque-latin-400-normal.woff2','assets/fonts/bricolage-grotesque-latin-500-normal.woff2','assets/fonts/bricolage-grotesque-latin-600-normal.woff2','assets/fonts/bricolage-grotesque-latin-700-normal.woff2','assets/fonts/bricolage-grotesque-latin-800-normal.woff2','assets/fonts/caveat-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});

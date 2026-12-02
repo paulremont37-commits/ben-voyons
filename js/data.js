@@ -48,10 +48,10 @@ window.BV = {
   },
   words:['doute','art ?','moi','rien','pourquoi','tout','vrai ?','ego','non','oui ?','qui ?','flux','beau ?','quoi','vie','peut-être','idée','mot','je','ici ?','où','si','ça','?'],
   faq:[
-    ['Faut-il vraiment la caméra ?','Elle fait apparaître les œuvres et les personnages dans la rue. Sans elle, utilise « Jouer sans AR » : tout le jeu reste accessible.'],
+    ['Faut-il vraiment la caméra ?','Elle fait apparaître les objets et les Certitudes dans la vraie rue. Sans caméra, tu peux jouer en mode accessible une fois sur place.'],
     ['Est-ce que mes images sont enregistrées ?','Non. Aucune image n’est enregistrée ni envoyée. Le flux caméra reste sur ton téléphone.'],
     ['Combien de temps dure le parcours ?','Compte environ une heure à ton rythme. Les bonus de temps récompensent les parcours rapides, pas obligatoires.'],
-    ['Je suis perdu, que faire ?','Ouvre la carte, choisis un lieu, puis utilise l’indice (−15 doutes) ou scanne le QR code du lieu.'],
+    ['Je suis perdu, que faire ?','Ouvre la carte, choisis un lieu et suis la flèche. Dans un défi, l’indice coûte 15 doutes.'],
     ['Je peux rejouer ?','Oui : Profil → Recommencer la partie. Ta progression est sauvegardée sur ton téléphone.']
   ],
   board:[['Hugo',740],['Léa',610],['Mathis',480],['Sofia',320],['Yanis',190]]

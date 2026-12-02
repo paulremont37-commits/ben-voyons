@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-<defs><style>@font-face{font-family:BG;font-weight:800;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2)}</style></defs>
 <rect width="1024" height="1024" fill="#D8432C"/>
-<ellipse cx="400" cy="900" rx="82" ry="46" fill="#2A2831"/><ellipse cx="640" cy="900" rx="82" ry="46" fill="#2A2831"/>
-<circle cx="520" cy="600" r="300" fill="#fff" stroke="#2A2831" stroke-width="36"/>
-<ellipse cx="440" cy="590" rx="30" ry="46" fill="#2A2831"/><ellipse cx="600" cy="582" rx="30" ry="46" fill="#2A2831"/>
-<circle cx="430" cy="570" r="10" fill="#fff"/><circle cx="590" cy="562" r="10" fill="#fff"/>
-<path d="M360 505 L470 530 M560 525 L680 482" stroke="#2A2831" stroke-width="30" stroke-linecap="round"/>
-<ellipse cx="330" cy="690" rx="44" ry="26" fill="#D8432C"/><ellipse cx="712" cy="680" rx="44" ry="26" fill="#D8432C"/>
-<path d="M455 740 L585 724" stroke="#2A2831" stroke-width="30" stroke-linecap="round"/>
-<g transform="rotate(14 800 270)"><text x="800" y="400" text-anchor="middle" font-family="BG" font-weight="800" font-size="400" fill="#FFD400" stroke="#2A2831" stroke-width="26" paint-order="stroke" stroke-linejoin="round">?</text></g>
+<g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+<path d="M170 300 V170 H300"/><path d="M724 170 H854 V300"/><path d="M854 724 V854 H724"/><path d="M300 854 H170 V724"/></g>
+<g transform="translate(18 22)" fill="none" stroke="#2A2831" stroke-width="120" stroke-linecap="round" stroke-linejoin="round">
+<path id="q" d="M372 372 C372 262 440 200 524 200 C616 200 676 262 676 340 C676 420 600 452 556 504 C530 534 526 556 526 600"/></g>
+<path d="M372 372 C372 262 440 200 524 200 C616 200 676 262 676 340 C676 420 600 452 556 504 C530 534 526 556 526 600" fill="none" stroke="#fff" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)"/>
+<g transform="translate(18 22)"><path d="M524 880 C444 792 436 764 436 740 a88 88 0 1 1 176 0 C612 764 604 792 524 880Z" fill="#2A2831" stroke="#2A2831" stroke-width="34" stroke-linejoin="round"/></g>
+<path d="M524 880 C444 792 436 764 436 740 a88 88 0 1 1 176 0 C612 764 604 792 524 880Z" fill="#FFD400" stroke="#2A2831" stroke-width="0"/>
+<circle cx="524" cy="738" r="32" fill="#2A2831"/>
 </svg>

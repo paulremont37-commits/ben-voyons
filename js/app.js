@@ -32,9 +32,15 @@ const distTo = p => { const c = curPos(); return c ? distM(c, PL(p)) : null; };
 const radiusOf = p => (p.radius || 15) + (S.test ? 0 : Math.min(10, (GPS.acc || 0) / 2));
 const canScan = p => S.test || (distTo(p) != null && distTo(p) <= radiusOf(p));
 function startCompass() {
-  const h = e => { let v = null; if (e.webkitCompassHeading != null) v = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) v = (360 - e.alpha) % 360; if (v != null) { if (HEAD.v != null) { let dl = ((v - HEAD.v + 540) % 360) - 180; v = (HEAD.v + dl * 0.35 + 360) % 360; } HEAD.v = v; emitGPS(); } };
-  window.addEventListener('deviceorientationabsolute', h); window.addEventListener('deviceorientation', h);
-  cleanups.push(() => { window.removeEventListener('deviceorientationabsolute', h); window.removeEventListener('deviceorientation', h); });
+  const h = e => { let v = null;
+    if (e.webkitCompassHeading != null) v = e.webkitCompassHeading;
+    else if (e.alpha != null && e.beta != null && e.gamma != null && (e.absolute || e.type === 'deviceorientationabsolute')) {
+      const r = Math.PI / 180, a = e.alpha * r, b = e.beta * r, g = e.gamma * r;
+      const x = -Math.cos(a) * Math.sin(g) - Math.sin(a) * Math.sin(b) * Math.cos(g), y = -Math.sin(a) * Math.sin(g) + Math.cos(a) * Math.sin(b) * Math.cos(g);
+      v = (Math.atan2(x, y) / r + 360) % 360; }
+    if (v != null) { if (HEAD.v != null) { const dl = ((v - HEAD.v + 540) % 360) - 180; v = (HEAD.v + dl * 0.35 + 360) % 360; } HEAD.v = v; emitGPS(); } };
+  window.addEventListener('deviceorientationabsolute', h, true); window.addEventListener('deviceorientation', h, true);
+  cleanups.push(() => { window.removeEventListener('deviceorientationabsolute', h, true); window.removeEventListener('deviceorientation', h, true); });
 }
 
 const FOV = 62;
@@ -209,13 +215,13 @@ function defi(id) {
 /* ---------- AR ---------- */
 function guide(id) {
   const p = D.places.find(x => x.id === +id); S.cur = p.id; save();
-  return {html: `${hud()}<div class="scroll" style="display:flex;flex-direction:column;align-items:center;text-align:center">${back('defi:' + p.id).replace('<button','<button style="align-self:flex-start"').replace('style="display:block;','style="')}<span class="tag">Défi ${p.id}</span><h2 style="margin:12px 0 4px">${p.name}</h2><div class="muted" id="gs" style="font-size:13px">${gpsMsg()}</div><div id="garr" style="margin:26px 0 10px;transition:transform .35s;width:150px;height:150px"><svg viewBox="0 0 72 72" width="150" height="150"><path d="M36 4 L64 62 L36 48 L8 62Z" fill="#FFD400" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div id="gd" style="font-weight:800;font-size:54px;line-height:1">—</div><p class="hand" id="gm" style="font-size:26px;margin:12px 20px 0;line-height:1.05">Je cherche où aller…</p><div style="flex:1;min-height:20px"></div><button class="btn" id="gcta" style="display:none" data-act="arOrGuide" data-arg="${p.id}">Lancer la réalité augmentée</button><button class="link" data-go="carte:${p.id}">Voir la carte</button></div>${nav('carte')}`, after: () => {
+  return {html: `${hud()}<div class="scroll" style="display:flex;flex-direction:column;align-items:center;text-align:center">${back('defi:' + p.id).replace('<button','<button style="align-self:flex-start"').replace('style="display:block;','style="')}<span class="tag">Défi ${p.id}</span><h2 style="margin:12px 0 4px">${p.name}</h2><div class="muted" id="gs" style="font-size:13px">${gpsMsg()}</div><div id="garr" style="margin:26px 0 10px;transition:transform .35s;width:150px;height:150px"><svg viewBox="0 0 72 72" width="150" height="150"><path d="M36 4 L64 62 L36 48 L8 62Z" fill="#FFD400" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div id="gd" style="font-weight:800;font-size:54px;line-height:1">—</div><p class="hand" id="gm" style="font-size:26px;margin:12px 20px 0;line-height:1.05">Je cherche où aller…</p><div style="flex:1;min-height:20px"></div><button class="btn" id="gcta" style="display:none" data-act="arOrGuide" data-arg="${p.id}">Lancer la réalité augmentée</button><button class="btn ghost" id="gcomp" style="display:none;margin-bottom:8px" data-act="compass">Activer la boussole</button><button class="link" data-go="carte:${p.id}">Voir la carte</button></div>${nav('carte')}`, after: () => {
     startGPS(); startCompass();
     const upd = () => { const c = curPos(); $('#gs').textContent = gpsMsg(); if (!c) { $('#gm').textContent = 'Active ta position pour que je te guide.'; return; }
       const t = PL(p), d = distM(c, t), rel = (bearingTo(c, t) - (HEAD.v || 0) + 360) % 360, near = canScan(p);
       $('#garr').style.transform = `rotate(${rel}deg)`; $('#gd').textContent = fmtD(d);
       $('#gm').textContent = near ? 'Tu y es ! Je crois.' : d < 40 ? 'Tout près. Cherche autour de toi.' : d < 150 ? 'On approche. Ou pas.' : HEAD.v == null ? 'Marche : la flèche s’oriente quand tu bouges.' : 'C’est par là. Je crois.';
-      $('#gcta').style.display = near ? 'block' : 'none'; };
+      $('#gcta').style.display = near ? 'block' : 'none'; $('#gcomp').style.display = HEAD.v == null ? 'block' : 'none'; };
     onGPS(upd); upd();
   }};
 }
@@ -391,8 +397,9 @@ function devinette() {
 /* ---------- actions ---------- */
 const acts = {
   arOrGuide: async id => { const p = D.places.find(x => x.id === +id); if (!canScan(p)) return go('guide', id); S.ar = true; save(); if (!stream && !(await reqCam())) { S.ar = false; toast('Caméra indisponible : mode accessible.', 2800); return go('game', id); } go('explore', id); },
+  compass: async () => { await reqMot(); startCompass(); toast(HEAD.v == null ? 'Bouge ton téléphone en 8 pour calibrer la boussole.' : 'Boussole activée.', 2500); },
   toScan: id => go('scan', id),
-  allPerms: async arg => { await reqCam(); await reqGeo(); await reqMot(); startGPS(); if (arg === 'p') go('params'); else go('perms', arg || undefined); },
+  allPerms: async arg => { await reqMot(); await reqCam(); await reqGeo(); startGPS(); if (arg === 'p') go('params'); else go('perms', arg || undefined); },
   permsNext: arg => { if (arg === 'first') { S.onboard = true; save(); go('cine', 0); } else go('params'); },
   howtoDone: () => { S.cine = true; save(); go('accueil'); },
   replay: () => go('cine', 0),

@@ -115,3 +115,10 @@ details{background:var(--nuit);border-radius:16px;padding:14px 16px;margin-botto
 .confetti{position:absolute;top:-20px;width:10px;height:14px;animation:cf 2.4s linear forwards;z-index:30}
 @keyframes cf{to{transform:translateY(900px) rotate(540deg);opacity:.6}}
 .ring{width:150px;height:150px;border-radius:50%;border:8px solid var(--jaune);margin:auto;position:relative}
+
+.map{isolation:isolate;z-index:0}
+.leaflet-container{background:#ebe9e3;font-family:inherit}
+.lp{width:36px;height:36px;margin:0 2px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rouge);border:3px solid var(--noir);display:grid;place-items:center}
+.lp span{transform:rotate(45deg);font-weight:800;font-size:16px;color:#fff}
+.lp.done{background:var(--vert)}.lp.sel{background:var(--jaune)}.lp.sel span{color:var(--noir)}.lp.gare{background:var(--noir)}
+.leaflet-control-attribution{font-size:9px!important}
